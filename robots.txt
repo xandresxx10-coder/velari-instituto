@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://velari-instituto.169-58-122-39.sslip.io/sitemap.xml

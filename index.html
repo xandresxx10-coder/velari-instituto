@@ -1,295 +1,49 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO" class="inst">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Instituto de Belleza Velari</title>
-<meta name="description" content="Instituto de Belleza Velari en Ciudad Bolívar, Bogotá. Programas de Barbería y Manicure con certificado laboral por competencias, bioseguridad y carnet profesional. Tu talento, tu mejor inversión.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Dancing+Script:wght@700&display=swap">
-<style>
-/* Estilo moderno oscuro: menú fijo, banda corrida, titular pesado con palabra en cursiva, tarjetas numeradas. Marca: azul marino + oro del Instituto. */
-:root{
-  --bg:#050a30; --bg-2:#0a1450; --card:#0b1553; --card-2:#0f1d6a;
-  --gold:#e8b94f; --gold-hi:#fbe3a0; --gold-lo:#b8841f;
-  --text:#f4f6ff; --muted:#aab3e6; --ink:#07124a; --line:rgba(232,185,79,.28);
-  --ok:#25d366;
-  --font:"Red Hat Display",system-ui,-apple-system,"Segoe UI",sans-serif; --script:"Dancing Script","Segoe Script",cursive;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);
-  background-image:radial-gradient(800px 520px at 12% 30%,rgba(232,185,79,.12),transparent 70%),radial-gradient(900px 600px at 95% 8%,rgba(19,41,143,.55),transparent 70%);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1160px;margin-inline:auto}
-.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border-radius:999px;text-decoration:none;font:700 14px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
-.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--ink);box-shadow:0 10px 28px rgba(232,185,79,.28)}
-.btn-line{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.04)}
-.btn svg{width:18px;height:18px;flex:none}
-
-/* MENÚ FIJO */
-.nav{position:sticky;top:0;z-index:30;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));background:rgba(5,10,48,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top,0px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:46px;height:46px;border-radius:50%}
-.brand b{display:block;font:900 13px/1.1 var(--font);letter-spacing:.16em;text-transform:uppercase}
-.brand span{display:block;font:500 11px/1.2 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.links{display:none;gap:30px}
-.links a{text-decoration:none;font:700 12px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--text);opacity:.9}
-.links a:hover{color:var(--gold-hi)}
-.nav-right{display:flex;align-items:center;gap:10px}
-.soc{display:none;gap:8px}
-.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);text-decoration:none;font:700 11px/1 var(--font);letter-spacing:.04em}
-.soc a:hover{background:rgba(232,185,79,.2)}
-.nav .btn{min-height:42px;padding:10px 18px;font-size:12px}
-
-/* BANDA CORRIDA */
-.marquee{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#10206f,#1a35b8,#10206f)}
-.track{display:flex;gap:44px;white-space:nowrap;padding:12px 0;width:max-content;animation:run 32s linear infinite}
-.track span{font:700 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:44px}
-.track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-@keyframes run{to{transform:translateX(-50%)}}
-
-/* HERO */
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:44px 56px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:12px;font:700 11px/1 var(--font);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.kick::before{content:"";width:34px;height:1.5px;background:var(--gold)}
-h1{margin:16px 0 0;font:900 clamp(38px,9vw,68px)/1.02 var(--font);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
-h1 em{font:italic 500 1em/1 var(--font);text-transform:none;color:var(--gold)}
-.hero p{margin:20px 0 0;color:var(--muted);max-width:50ch;font-size:17px}
-.hero .strong{color:var(--text);font-weight:700}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.rot{font:900 clamp(24px,5vw,34px)/1 var(--font);text-transform:uppercase;margin-top:26px;letter-spacing:.03em}
-.dots{display:flex;gap:8px;margin-top:16px}
-.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .25s}
-.dots i.on{width:34px;border-radius:999px;background:var(--gold)}
-
-.stage{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.6;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,10,48,.92))}
-.slide h3{position:absolute;left:24px;bottom:22px;z-index:1;margin:0;font:900 clamp(30px,7vw,46px)/1 var(--font);text-transform:uppercase}
-
-/* SECCIONES */
-section.s{padding-block:64px 8px}
-.label{display:inline-flex;align-items:center;gap:12px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font:700 11px/1 var(--font);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-.label b{color:var(--gold)}
-h2{margin:18px 0 0;font:900 clamp(30px,6.5vw,50px)/1.02 var(--font);text-transform:uppercase;text-wrap:balance}
-h2 em{font:italic 500 1em/1 var(--font);text-transform:none;color:var(--muted)}
-.two{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
-.sub{color:var(--muted);margin:18px 0 0;max-width:46ch}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pills span{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font:700 11px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.why{display:grid;gap:14px}
-.why article{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
-.why .n{font:900 44px/1 var(--font);color:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}
-.why h3{margin:0 0 4px;font:900 18px/1.15 var(--font);text-transform:uppercase}
-.why p{margin:0;color:var(--muted);font-size:15px}
-.why .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.why .ico svg{width:24px;height:24px;color:var(--gold)}
-
-.progs{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:30px}
-.prog{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:minmax(0,1fr)}
-.prog img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover}
-.prog .b{padding:22px;display:grid;gap:12px;align-content:start}
-.prog h3{margin:0;font:900 26px/1 var(--font);text-transform:uppercase}
-.prog p{margin:0;color:var(--muted)}
-
-.facts{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:30px}
-.fact{padding:26px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
-.fact .big{font:900 clamp(44px,10vw,72px)/1 var(--font);font-variant-numeric:tabular-nums}
-.fact .big.sm{font-size:clamp(28px,6vw,40px)}
-.fact i{display:block;width:34px;height:2px;background:var(--gold);margin:16px 0 12px}
-.fact span{font:700 12px/1.4 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-
-.sede{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:30px}
-.card{padding:26px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;gap:18px;align-content:start}
-.row{display:flex;gap:14px;align-items:flex-start}
-.row svg{width:24px;height:24px;flex:none;color:var(--gold);margin-top:2px}
-.row b{display:block;font:700 11px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:6px}
-.cta-block{border-radius:28px;border:1px solid var(--line);padding:40px 24px;text-align:center;margin-top:64px;background:radial-gradient(520px 220px at 50% 0%,rgba(232,185,79,.22),transparent 70%),var(--card)}
-.cta-block h2{margin-top:0}
-.cta-block .num{font:900 clamp(34px,9vw,60px)/1 var(--font);margin:16px 0 22px;font-variant-numeric:tabular-nums}
-
-footer{margin-top:60px;padding-block:34px 28px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:18px;justify-items:center;text-align:center;color:var(--muted);font-size:14px}
-footer img{width:72px;height:72px;border-radius:50%}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
-footer nav a{text-decoration:none;font:700 11px/1 var(--font);letter-spacing:.2em;text-transform:uppercase}
-footer p{margin:0}
-
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 6px rgba(37,211,102,.18);transition:transform .15s}
-.wa:hover{transform:scale(1.06)}
-.wa svg{width:32px;height:32px;color:#fff}
-
-@media (min-width:900px){
-  .links{display:flex}.soc{display:flex}
-  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;padding-block:64px 84px}
-  .two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
-  .progs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sede{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  section.s{padding-block:96px 8px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style>
+<title>Instituto de Belleza Velari | Barbería y manicure en Ciudad Bolívar</title>
+<meta name="description" content="Programas de barbería y manicure con certificado laboral por competencias en Ciudad Bolívar, Bogotá. Instituto con licencia de funcionamiento. WhatsApp: 321 474 6140.">
+<link rel="canonical" href="https://velari-instituto.169-58-122-39.sslip.io/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:url" content="https://velari-instituto.169-58-122-39.sslip.io/">
+<meta property="og:title" content="Instituto de Belleza Velari | Barbería y manicure en Ciudad Bolívar"><meta property="og:description" content="Programas de barbería y manicure con certificado laboral por competencias en Ciudad Bolívar, Bogotá. Instituto con licencia de funcionamiento. WhatsApp: 321 474 6140."><meta property="og:image" content="https://velari-instituto.169-58-122-39.sslip.io/assets/grado-3.jpg">
+<link rel="icon" href="assets/emblema-web.png"><link rel="apple-touch-icon" href="assets/emblema-web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Instituto de Belleza Velari", "url": "https://velari-instituto.169-58-122-39.sslip.io/", "logo": "https://velari-instituto.169-58-122-39.sslip.io/assets/emblema-web.png", "image": "https://velari-instituto.169-58-122-39.sslip.io/assets/grado-3.jpg", "telephone": "+573214746140", "address": {"@type": "PostalAddress", "streetAddress": "Carrera 19D # 63-19 Sur", "addressLocality": "Bogotá", "addressRegion": "Ciudad Bolívar", "addressCountry": "CO"}, "openingHours": "Mo-Su 07:00-18:00", "sameAs": ["https://www.instagram.com/institutovelari/", "https://www.tiktok.com/@academiadebellezav", "https://www.facebook.com/profile.php?id=61575478437407"]}</script>
 </head>
 <body>
-
-<div class="nav">
-  <div class="wrap">
-    <a class="brand" href="#inicio"><img src="assets/emblema.png" alt="Escudo del Instituto de Belleza Velari" width="46" height="46"><div><b>Instituto de Belleza</b><span>Velari</span></div></a>
-    <nav class="links" aria-label="Principal">
-      <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#programas">Programas</a><a href="#inversion">Inversión</a><a href="#sede">Sede</a><a href="#contacto">Contacto</a>
-    </nav>
-    <div class="nav-right">
-      <div class="soc"><a href="https://www.facebook.com/profile.php?id=61575478437407" target="_blank" rel="noopener" aria-label="Facebook">fb</a><a href="https://www.instagram.com/institutovelari/" target="_blank" rel="noopener" aria-label="Instagram">ig</a></div>
-      <a class="btn btn-gold" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscribirme%20en%20el%20Instituto%20de%20Belleza%20Velari" target="_blank" rel="noopener">Inscríbete</a>
-    </div>
-  </div>
-</div>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Tu talento, tu mejor inversión</span><span>Barbería</span><span>Manicure</span><span>Certificado laboral por competencias</span><span>Escríbenos al 321 474 6140</span>
-    <span>Tu talento, tu mejor inversión</span><span>Barbería</span><span>Manicure</span><span>Certificado laboral por competencias</span><span>Escríbenos al 321 474 6140</span>
-  </div>
-</div>
-
-<div class="wrap">
-
-  <header class="hero" id="inicio">
-    <div>
-      <div class="kick">Programas para tu futuro</div>
-      <h1>Tu talento,<br><em>tu mejor inversión</em></h1>
-      <p>Instituto de Belleza en <span class="strong">Ciudad Bolívar, Bogotá</span>. Aprende un oficio de la belleza y empieza a construir tu propio ingreso.</p>
-      <p>Barbería y Manicure, con certificado laboral por competencias, certificado de bioseguridad y carnet profesional.</p>
-      <div class="rot gold" id="rot" aria-live="polite">Manicure</div>
-      <div class="dots" id="dots"><i class="on"></i><i></i></div>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscribirme%20en%20el%20Instituto%20de%20Belleza%20Velari" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.5-.3Z"/></svg>
-          Inscríbete ahora
-        </a>
-        <a class="btn btn-line" href="#programas">Ver programas</a>
-      </div>
-    </div>
-    <div class="stage" id="stage">
-      <div class="slide on"><img src="assets/manicure.jpg" alt="Programa de Manicure" width="640" height="857"><h3>Manicure</h3></div>
-      <div class="slide"><img src="assets/barberia.jpg" alt="Programa de Barbería" width="640" height="857"><h3>Barbería</h3></div>
-    </div>
-  </header>
-
-  <section class="s" id="nosotros">
-    <div class="two">
-      <div>
-        <div class="label"><b>02</b> ¿Por qué elegirnos?</div>
-        <h2>Tu camino al <em>éxito laboral</em> empieza aquí</h2>
-        <p class="sub">Un instituto pensado para que salgas a trabajar, o a emprender con lo que sabes hacer.</p>
-        <div class="pills"><span>Técnica</span><span>Práctica</span><span>Emprendimiento</span></div>
-      </div>
-      <div class="why">
-        <article><span class="n">01</span><div><h3>Formación de calidad</h3><p>Programas técnicos con acompañamiento en cada etapa de tu aprendizaje.</p></div><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 24 8l20 10-20 10Z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/></svg></span></article>
-        <article><span class="n">02</span><div><h3>Práctica profesional</h3><p>Aprendes haciendo, con técnicas y herramientas reales del oficio.</p></div><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="18" r="11"/><path d="M17 28l-4 16 11-5 11 5-4-16"/></svg></span></article>
-        <article><span class="n">03</span><div><h3>Oportunidad de emprendimiento</h3><p>Tu talento puede ser tu propio ingreso: te orientamos para sacarle provecho.</p></div><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40h36M10 40V28M20 40V20M30 40V24M40 40V10M30 10h10v10"/></svg></span></article>
-        <article><span class="n">04</span><div><h3>Atención directa</h3><p>Te asesoramos por WhatsApp con el programa, los horarios y los valores.</p></div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.600A8 8 0 1 1 21 12Z"/></svg></span></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="s" id="programas">
-    <div class="label"><b>03</b> Programas técnicos</div>
-    <h2>Elige tu <em>camino</em></h2>
-    <div class="progs">
-      <article class="prog"><img src="assets/manicure.jpg" alt="Estudiante de manicure con uniforme azul rey" width="640" height="857" loading="lazy"><div class="b"><h3 class="gold">Manicure</h3><p>Cuidado y decoración de uñas con técnicas actuales y acabado profesional. <b>Duración: 6 a 8 meses.</b></p><a class="btn btn-gold" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20programa%20de%20Manicure" target="_blank" rel="noopener">Quiero Manicure</a></div></article>
-      <article class="prog"><img src="assets/barberia.jpg" alt="Barbero con uniforme azul rey haciendo un degradado" width="640" height="857" loading="lazy"><div class="b"><h3 class="gold">Barbería</h3><p>Técnicas de corte y cuidado masculino, con práctica desde el comienzo. <b>Duración: 6 a 8 meses.</b></p><a class="btn btn-gold" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20programa%20de%20Barber%C3%ADa" target="_blank" rel="noopener">Quiero Barbería</a></div></article>
-    </div>
-  </section>
-
-
-  <section class="s" id="recibes">
-    <div class="label"><b>04</b> Lo que recibes</div>
-    <h2>Sales con <em>respaldo</em></h2>
-    <div class="facts">
-      <div class="fact"><div class="big sm gold">Certificado laboral</div><i></i><span>Por competencias</span></div>
-      <div class="fact"><div class="big sm gold">Certificado</div><i></i><span>De bioseguridad</span></div>
-      <div class="fact"><div class="big sm gold">Carnet</div><i></i><span>Profesional</span></div>
-    </div>
-    <div class="card" style="margin-top:18px"><div class="row"><div><b>De regalo</b>Uniforme incluido. Las herramientas te las prestamos las primeras clases.</div></div></div>
-  </section>
-
-  <section class="s" id="inversion">
-    <div class="label"><b>05</b> Inversión</div>
-    <h2>Precios <em>claros</em></h2>
-    <div class="progs" style="margin-top:30px">
-      <article class="prog"><div class="b"><h3 class="gold">Matrícula</h3><p style="font:900 clamp(34px,8vw,48px)/1 var(--font);color:var(--text)">$120.000</p><p>Promoción de noviembre. Valor normal $199.000.</p></div></article>
-      <article class="prog"><div class="b"><h3 class="gold">Mensualidad</h3><p style="font:900 clamp(34px,8vw,48px)/1 var(--font);color:var(--text)">$199.000</p><p>Clases 2 veces por semana, 3 horas cada una.</p></div></article>
-    </div>
-    <div class="card" style="margin-top:18px"><div class="row"><div><b>Días de clase</b>Lunes y miércoles · Martes y jueves · Viernes y sábados.<br>Franjas: 7 a 10 · 10 a 1 · 2 a 5.<br>También hay una opción de <b style="display:inline;letter-spacing:0;text-transform:none;font:700 16px/1 var(--font)">1 vez por semana</b>, el día que prefieras, con mensualidad de <b style="display:inline;letter-spacing:0;text-transform:none;font:700 16px/1 var(--font)">$120.000</b>.</div></div></div>
-  </section>
-
-  <section class="s" id="sede">
-    <div class="label"><b>06</b> Nuestra sede</div>
-    <h2>Estamos en <em>Ciudad Bolívar</em></h2>
-    <div class="facts">
-      <div class="fact"><div class="big gold">2</div><i></i><span>Programas: Barbería y Manicure</span></div>
-      <div class="fact"><div class="big sm gold">6 a 8 meses</div><i></i><span>Duración de cada programa</span></div>
-      <div class="fact"><div class="big sm gold">321 474 6140</div><i></i><span>WhatsApp y teléfono directo</span></div>
-    </div>
-    <div class="sede">
-      <div class="card">
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Dirección</b>Carrera 19D # 63-19 Sur<br>San Francisco, Ciudad Bolívar, Bogotá</div></div>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horarios</b>Atención todos los días, de 7:00 a. m. a 6:00 p. m.<br>Clases: 7:00 a 10:00 a. m. · 10:00 a. m. a 1:00 p. m. · 2:00 a 5:00 p. m.</div></div>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Con licencia de funcionamiento</b>Institución de Educación Laboral Velari · NIT 901932106-1<br>Resolución No. 19-026 del 5 de octubre de 2026<br>Secretaría de Educación de Bogotá · Dirección Local Ciudad Bolívar</div></div>
-        <div class="cta-row" style="margin-top:0">
-          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+19D+63-19+Sur+Bogot%C3%A1" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          <a class="btn btn-line" href="https://wa.me/573214746140?text=Hola%2C%20%C2%BFme%20pueden%20indicar%20c%C3%B3mo%20llegar%20al%20Instituto%20de%20Belleza%20Velari%3F" target="_blank" rel="noopener">Pedir indicaciones</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="row"><div><b>Síguenos</b>Mira cómo se vive el Instituto.</div></div>
-        <div class="cta-row" style="margin-top:0">
-          <a class="btn btn-line" href="https://www.instagram.com/institutovelari/" target="_blank" rel="noopener">Instagram</a>
-          <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61575478437407" target="_blank" rel="noopener">Facebook</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="cta-block">
-      <div class="label"><b>07</b> Contacto</div>
-      <h2>Inscríbete <em>ahora</em></h2>
-      <div class="num gold">321 474 6140</div>
-      <a class="btn btn-gold" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscribirme%20en%20el%20Instituto%20de%20Belleza%20Velari" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-    </div>
-  </section>
-
-  <footer>
-    <img src="assets/emblema.png" alt="Escudo del Instituto de Belleza Velari" width="72" height="72" loading="lazy">
-    <nav aria-label="Pie"><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#programas">Programas</a><a href="#inversion">Inversión</a><a href="#sede">Sede</a><a href="#contacto">Contacto</a></nav>
-    <p><b style="color:var(--gold-hi)">Instituto de Belleza Velari</b> · Carrera 19D # 63-19 Sur · Ciudad Bolívar, Bogotá<br>Institución de Educación Laboral Velari · NIT 901932106-1 · Licencia de funcionamiento, Resolución No. 19-026 del 5 de octubre de 2026 · Secretaría de Educación de Bogotá</p>
-  </footer>
-</div>
-
-<a class="wa" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Instituto%20de%20Belleza%20Velari" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.5-.3Z"/></svg>
-</a>
-
-<script>
-(function(){
-  var slides=document.querySelectorAll('#stage .slide'),dots=document.querySelectorAll('#dots i'),rot=document.getElementById('rot');
-  var names=['Manicure','Barbería'],i=0;
-  function show(n){i=n;slides.forEach(function(s,k){s.classList.toggle('on',k===n)});dots.forEach(function(d,k){d.classList.toggle('on',k===n)});rot.textContent=names[n];}
-  dots.forEach(function(d,k){d.style.cursor='pointer';d.addEventListener('click',function(){show(k)})});
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){show((i+1)%2)},4200);}
-})();
-</script>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="menu"><div class="w"><a class="marca" href="#inicio"><img src="assets/emblema-web.png" alt="" width="48" height="48"><span><b>Instituto de Belleza Velari</b><small>Ciudad Bolívar, Bogotá</small></span></a>
+<nav aria-label="Principal"><a href="#programas">Programas</a><a href="#precios">Precios</a><a href="#videos">Videos</a><a href="#redes">Redes</a><a href="#sede">Cómo llegar</a><a href="https://aula-instituto.169-58-122-39.sslip.io">Aula virtual</a></nav>
+<a class="btn chico" href="#agendar">Inscribirme</a></div></header>
+<main id="contenido">
+<section class="hero" id="inicio"><div class="marco"><div class="w escena"><div class="txt"><h1>Estudia barbería o manicure con certificado laboral</h1><p>Instituto con licencia de la Secretaría de Educación, en San Francisco, Ciudad Bolívar. Aprendes desde cero, en grupos de 2 días por semana.</p><div class="fila"><a class="btn" href="#agendar">Quiero inscribirme</a><a class="btn linea" href="#videos">Ver videos</a></div></div>
+<div class="cine"><video autoplay muted loop playsinline preload="metadata" poster="assets/portada.jpg" src="assets/portada.mp4" aria-label="Estudiantes de Velari practicando"></video><button class="pausa" type="button" aria-label="Pausar el video"><svg class="alto" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="ir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500Z"/></svg></span></button></div>
+<div class="lado"><img src="assets/grado-1.jpg" alt="Estudiantes del Instituto en su graduación" width="540" height="720"><img src="assets/grupo-real.jpg" alt="Estudiantes de manicure en una jornada de práctica" width="540" height="720"></div></div></div>
+<dl class="w datos"><div><dt>6 a 8 meses</dt><dd>cada programa</dd></div><div><dt>3 horas</dt><dd>cada clase</dd></div><div><dt>Desde 14 años</dt><dd>menores con acudiente</dd></div></dl></section>
+<section id="videos"><div class="w"><h2>Míralos en acción</h2><p class="intro">Estudiantes del Instituto en jornadas de práctica con la comunidad y en su graduación. Toca un video para verlo.</p></div><div class="videos"><div class="video"><button type="button" data-src="assets/v-barberia.mp4" aria-label="Ver video: Barbería: el primer día"><img src="assets/v-barberia.jpg" alt="" loading="lazy" width="576" height="1024"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500Z"/></svg></i></button><p>Barbería: el primer día</p></div><div class="video"><button type="button" data-src="assets/v-manicure.mp4" aria-label="Ver video: Manicure: mira tus manos"><img src="assets/v-manicure.jpg" alt="" loading="lazy" width="576" height="1024"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500Z"/></svg></i></button><p>Manicure: mira tus manos</p></div><div class="video"><button type="button" data-src="assets/v-graduado.mp4" aria-label="Ver video: Palabras de un graduado"><img src="assets/v-graduado.jpg" alt="" loading="lazy" width="576" height="1024"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500Z"/></svg></i></button><p>Palabras de un graduado</p></div><div class="video"><button type="button" data-src="assets/v-grado.mp4" aria-label="Ver video: Así se vivió el grado"><img src="assets/v-grado.jpg" alt="" loading="lazy" width="576" height="1024"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500Z"/></svg></i></button><p>Así se vivió el grado</p></div></div></section>
+<section id="programas"><div class="w"><h2>Qué vas a aprender</h2><div class="progs"><article class="prog"><div class="par"><img src="assets/barberia-real.jpg" alt="" loading="lazy" width="540" height="720"><img src="assets/corte-real.jpg" alt="" loading="lazy" width="540" height="720"></div><div><h3>Barbería</h3><p class="dur">6 a 8 meses con 2 clases por semana</p><ul><li>Corte con máquina y tijera</li><li>Degradados y perfilado</li><li>Barba y cuidado masculino</li><li>Atención al cliente</li></ul><a class="btn" href="#agendar" data-prog="Barbería">Me interesa</a></div></article><article class="prog"><div class="par"><img src="assets/manicure-real.jpg" alt="" loading="lazy" width="540" height="720"><img src="assets/grupo-real.jpg" alt="" loading="lazy" width="540" height="720"></div><div><h3>Manicure</h3><p class="dur">6 a 8 meses con 2 clases por semana</p><ul><li>Manicure y pedicure</li><li>Esmaltado y acabados</li><li>Decoración de uñas</li><li>Bioseguridad en el puesto de trabajo</li></ul><a class="btn" href="#agendar" data-prog="Manicure">Me interesa</a></div></article></div></div></section>
+<section id="precios" class="tono"><div class="w"><h2>Escoge tus días y mira cuánto pagas</h2><p class="intro">Barbería y manicure cuestan lo mismo. Pagas la matrícula una vez y luego la mensualidad.</p><div class="planes n2"><article class="plan"><h3>2 veces por semana</h3><p>Lunes y miércoles, martes y jueves, o viernes y sábado</p><p class="hora">7 a 10 a. m., 10 a. m. a 1 p. m. o 2 a 5 p. m.</p><p class="valor">$199.000<small> al mes</small></p><p>Matrícula: <b>$199.000</b></p><a class="btn linea" href="#agendar" data-plan="2 veces por semana">Escoger</a></article><article class="plan"><h3>1 vez por semana</h3><p>El día que prefieras</p><p class="hora">7 a 10 a. m., 10 a. m. a 1 p. m. o 2 a 5 p. m.</p><p class="valor">$120.000<small> al mes</small></p><p>Pregunta por la matrícula de esta opción</p><a class="btn linea" href="#agendar" data-plan="1 vez por semana">Escoger</a></article></div><p class="nota">Puedes pagar en efectivo, por transferencia, con tarjeta, Nequi, Daviplata, Addi o Sistecrédito.</p></div></section>
+<section id="graduacion"><div class="w"><h2>Nuestra graduación</h2><p class="intro">El 20 de diciembre de 2026 celebramos el grado de estudiantes de barbería y manicure.</p><div class="album"><img src="assets/grado-2.jpg" alt="Graduados de pie con la mano en el corazón" loading="lazy"><img src="assets/grado-3.jpg" alt="Graduados sentados durante la ceremonia" loading="lazy"></div></div></section><section id="incluye"><div class="w dos"><div><h2>Lo que recibes</h2><dl class="lista"><div><dt>Certificado laboral</dt><dd>Por competencias, al terminar tu programa.</dd></div><div><dt>Certificado de bioseguridad</dt><dd>Por tu asistencia a las horas de bioseguridad.</dd></div><div><dt>Carnet profesional</dt><dd>Con tus datos y los del Instituto.</dd></div><div><dt>Uniforme de regalo</dt><dd>Y herramientas prestadas en las primeras clases.</dd></div></dl></div><div><h2>Cómo empezar</h2><ol class="pasos"><li><b>Escríbenos</b><span>Te ayudamos a escoger programa, días y horario.</span></li><li><b>Conoce el Instituto</b><span>Ven a una clase de cortesía, de lunes a sábado.</span></li><li><b>Matricúlate</b><span>Hay matrículas todos los días. Si eres menor de edad, ven con tu acudiente.</span></li></ol></div></div></section>
+<section id="redes"><div class="w"><h2>Síguenos</h2><p class="intro">Trabajos de los estudiantes, clases y noticias de la sede Ciudad Bolívar.</p><div class="redes"><a class="red" href="https://www.instagram.com/institutovelari/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg><span><b>Instagram</b><small>@institutovelari</small></span><em>Seguir</em></a><a class="red" href="https://www.tiktok.com/@academiadebellezav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.500 2h-3.300v13.500a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .8.1V9.300a6.300 6.300 0 1 0 5.400 6.200V8.700a7.600 7.600 0 0 0 4.400 1.400V6.800a4.400 4.400 0 0 1-4.400-4.800Z"/></svg><span><b>TikTok</b><small>@academiadebellezav</small></span><em>Seguir</em></a><a class="red" href="https://www.facebook.com/profile.php?id=61575478437407" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 22v-8.200h2.800l.4-3.200h-3.200v-2c0-.9.3-1.600 1.600-1.600h1.700V4.100c-.3 0-1.300-.1-2.500-.1-2.500 0-4.200 1.500-4.200 4.300v2.300H7.300v3.200h2.800V22Z"/></svg><span><b>Facebook</b><small>Instituto de Belleza Velari</small></span><em>Seguir</em></a></div></div></section>
+<section id="sede" class="tono"><div class="w sede "><div class="info"><h2>Cómo llegar</h2><p class="dir"><b>Carrera 19D # 63-19 Sur</b><br>San Francisco, Ciudad Bolívar, Bogotá.</p><p>Todos los días, de 7:00 a. m. a 6:00 p. m.</p><p>WhatsApp: <a href="tel:+573214746140">321 474 6140</a></p><div class="fila"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrera%2019D%20%23%2063-19%20Sur%2C%20Bogot%C3%A1%2C%20Colombia" target="_blank" rel="noopener">Abrir la ruta</a><a class="btn linea" href="https://wa.me/573214746140?text=Hola%2C%20%C2%BFme%20explican%20c%C3%B3mo%20llegar%20a%20la%20sede%20Ciudad%20Bol%C3%ADvar%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5.100-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300 0-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.900 11.900 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3Z"/></svg><span>Pedir indicaciones</span></a></div></div>
+<iframe title="Mapa de la sede Ciudad Bolívar" src="https://www.google.com/maps?q=Carrera%2019D%20%23%2063-19%20Sur%2C%20Bogot%C3%A1%2C%20Colombia&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+<section id="preguntas"><div class="w angosto"><h2>Preguntas frecuentes</h2><details><summary>¿El Instituto tiene licencia?</summary><p>Sí. Licencia de funcionamiento, Resolución 19-026 del 5 de octubre de 2026, y registro de programas, Resolución 19-027 de la misma fecha, de la Secretaría de Educación de Bogotá.</p></details><details><summary>¿Desde qué edad puedo estudiar?</summary><p>Desde los 14 años. Los menores de 18 vienen con su acudiente a la matrícula; a las clases pueden venir solos.</p></details><details><summary>¿Cuándo puedo entrar?</summary><p>Hay matrículas todos los días.</p></details><details><summary>¿Tengo que comprar las herramientas al comienzo?</summary><p>No. En las primeras clases te las prestamos. Después te damos una lista que vas comprando poco a poco.</p></details><details><summary>¿Necesito saber algo antes?</summary><p>No. Los dos programas empiezan desde cero.</p></details></div></section>
+<section id="agendar" class="cierre"><div class="w dos"><div><h2>Empieza tu inscripción</h2><p>Llena esto y se abre tu WhatsApp con el mensaje escrito. Solo falta enviarlo.</p><p>También puedes escribir directo al <a href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Instituto%20de%20Belleza%20Velari" target="_blank" rel="noopener">321 474 6140</a>.</p></div>
+<form id="f" data-wa="573214746140" data-sede="Instituto de Belleza Velari, Ciudad Bolívar" data-que="información para inscribirme">
+<label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="60">
+<label for="programa">¿Qué quieres aprender?</label><select id="programa" name="programa"><option>Barbería</option><option>Manicure</option><option>Todavía no sé</option></select>
+<label for="horario">¿Qué horario te sirve?</label><select id="horario" name="horario"><option>2 veces por semana</option><option>1 vez por semana</option><option>Quiero que me orienten</option></select>
+<label for="duda">¿Tienes alguna pregunta? (opcional)</label><textarea id="duda" name="duda" rows="2" maxlength="300"></textarea>
+<button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5.100-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300 0-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.900 11.900 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3Z"/></svg><span>Continuar en WhatsApp</span></button><small>Esta página no guarda tus datos.</small>
+<noscript><p>Para enviar el formulario activa JavaScript, o escríbenos al 321 474 6140.</p></noscript></form></div></section>
+</main>
+<footer><div class="w"><div class="fila"><a href="https://www.instagram.com/institutovelari/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@academiadebellezav" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61575478437407" target="_blank" rel="noopener">Facebook</a><a href="https://aula-instituto.169-58-122-39.sslip.io">Aula virtual</a></div><p>Instituto de Belleza Velari · Carrera 19D # 63-19 Sur, Ciudad Bolívar, Bogotá</p><p>Institución de Educación Laboral Velari S.A.S. · NIT 901.932.106-1<br>Licencia de funcionamiento, Resolución 19-026 del 5 de octubre de 2026 · Registro de programas, Resolución 19-027 · Secretaría de Educación de Bogotá</p></div></footer>
+<a class="wa" href="https://wa.me/573214746140?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Instituto%20de%20Belleza%20Velari%2C%20sede%20Ciudad%20Bol%C3%ADvar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5.100-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300 0-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.900 11.900 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+<script src="app.js"></script>
 </body>
 </html>
